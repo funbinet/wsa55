@@ -85,18 +85,43 @@ pub fn run_command(cmd: &str, timeout_secs: u64) -> Result<ExecResult> {
     }
 }
 
-/// Install hint for a missing binary (best-effort).
+/// Install hint for a missing binary — maps WSA#55 wireless tool binaries
+/// to their canonical apt/pip package names.
 pub fn install_hint(binary: &str) -> String {
-    // Common package name overrides.
-    let pkg = match binary {
-        "rustscan"       => "rustscan",
-        "eyewitness"     => "eyewitness",
-        "theHarvester"   => "theharvester",
-        "reconftw.sh"    => "reconftw",
-        "sniper"         => "sn1per",
-        "paramspider"    => "paramspider",
-        "knockpy"        => "knockpy",
-        other            => other,
+    let (pkg, extra) = match binary {
+        // ── Aircrack-ng suite ─────────────────────────────────────────────
+        "airmon-ng"      => ("aircrack-ng", ""),
+        "airodump-ng"    => ("aircrack-ng", ""),
+        "aireplay-ng"    => ("aircrack-ng", ""),
+        "aircrack-ng"    => ("aircrack-ng", ""),
+        "airdecap-ng"    => ("aircrack-ng", ""),
+        // ── hcx tools ─────────────────────────────────────────────────────
+        "hcxdumptool"    => ("hcxdumptool", ""),
+        "hcxpcapngtool"  => ("hcxtools",    ""),
+        // ── Cracking tools ────────────────────────────────────────────────
+        "hashcat"        => ("hashcat",     ""),
+        "john"           => ("john",        ""),
+        "cowpatty"       => ("cowpatty",    ""),
+        // ── WPS attack tools ──────────────────────────────────────────────
+        "reaver"         => ("reaver",      ""),
+        "bully"          => ("bully",       ""),
+        "wash"           => ("reaver",      "  # wash is bundled with reaver"),
+        // ── Automated tools ───────────────────────────────────────────────
+        "wifite"         => ("wifite",      "  OR   pip install wifite"),
+        // ── Wireless scanners & monitors ──────────────────────────────────
+        "kismet"         => ("kismet",      ""),
+        "wavemon"        => ("wavemon",     ""),
+        "tshark"         => ("tshark",      "  # part of wireshark-common"),
+        "tcpdump"        => ("tcpdump",     ""),
+        // ── Wireless utilities ────────────────────────────────────────────
+        "rfkill"         => ("rfkill",      "  # usually pre-installed"),
+        "iwlist"         => ("wireless-tools", ""),
+        "iwconfig"       => ("wireless-tools", ""),
+        "iw"             => ("iw",          ""),
+        "macchanger"     => ("macchanger",  ""),
+        "nmcli"          => ("network-manager", ""),
+        "systemctl"      => ("systemd",     "  # usually pre-installed"),
+        other            => (other,         ""),
     };
-    format!("sudo apt install {pkg} -y   OR   pip install {pkg}")
+    format!("sudo apt install {pkg} -y{extra}")
 }

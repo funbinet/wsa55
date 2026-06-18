@@ -33,6 +33,7 @@ pub static RECON: Category = Category {
                 Mode { name: "Check Interfering",    cmd_template: "airmon-ng check | tee {output_file}", inputs: &[], output_format: OutputFormat::Lines, file_ext: "txt" },
                 Mode { name: "Kill Interfering",     cmd_template: "airmon-ng check kill | tee {output_file}", inputs: &[], output_format: OutputFormat::Lines, file_ext: "txt" },
                 Mode { name: "Start Monitor Mode",   cmd_template: "airmon-ng start {interface} | tee {output_file}", inputs: &[InputKind::Interface], output_format: OutputFormat::Lines, file_ext: "txt" },
+                Mode { name: "Stop Monitor Mode",    cmd_template: "airmon-ng stop {interface} | tee {output_file}", inputs: &[InputKind::Interface], output_format: OutputFormat::Lines, file_ext: "txt" },
             ],
         },
         Tool {

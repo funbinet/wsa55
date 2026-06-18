@@ -5,8 +5,9 @@ A fast, interactive, fully menu-driven terminal framework for wireless security 
 
 ## 🚀 Features
 - **Zero Config Menu System**: No need to memorize complex tool flags. Arrow keys and simple prompts handle everything.
+- **Smart Validation**: Inputs like BSSID, Interface, and Channels are automatically validated before commands run.
 - **Unified Outputs**: Automatically parses tool outputs (Nmap, JSON, lines, CSV, Pcap, Kismet) into structured summaries.
-- **Smart Execution**: Asynchronous spinners, standardized error handling, and robust timeouts.
+- **Automated Network Safety**: After running commands that affect the network state, the framework auto-offers to restore connectivity.
 - **Workflow Logging**: Every command and output path is logged automatically.
 - **Perfect Aesthetic**: Clean ASCII boxes, pure green-on-black interface, intuitive indicators.
 
@@ -14,13 +15,16 @@ A fast, interactive, fully menu-driven terminal framework for wireless security 
 
 ### Prerequisites
 - `cargo` (Rust toolchain)
-- Wireless penetration tools (e.g., `airodump-ng`, `aircrack-ng`, `hashcat`, etc.) depending on what you want to use.
+- Wireless penetration tools (e.g., `airodump-ng`, `aircrack-ng`, `hashcat`, etc.) depending on what you want to use. The framework will tell you what package to install if a tool is missing!
 
 ### Install via Script
 The easiest way to install. It compiles the binary and sets up the workspace at `/opt/wsa55`.
 
 ```bash
 git clone https://github.com/funbinet/wsa55.git
+# OR
+git clone https://codeberg.org/funbinet/wsa55.git
+
 cd wsa55
 chmod +x install.sh
 sudo ./install.sh
@@ -40,6 +44,16 @@ sudo ./install.sh
 5. Wait for the tool to execute.
 6. The output will be parsed, displayed, and saved in `/opt/wsa55/output`.
 7. Press `q` or `Esc` to go back.
+
+## ⚠️ Network Safety & Recovery
+
+Many tools in this framework (like `airmon-ng`, `kismet`, and `hcxdumptool`) operate by putting your wireless interface into **monitor mode**. This process automatically kills `NetworkManager` and drops your internet connection.
+
+WSA#55 includes a robust, built-in **Network Recovery** module.
+- **Auto-Recovery**: If you run a command that uses your wireless interface, the framework will ask you if you want to run Network Recovery when it finishes.
+- **Manual Recovery**: You can press `R` from the Main Menu at any time to initiate recovery.
+
+*Recovery does the following: finds and stops all monitor interfaces, unblocks RFKill, and restarts NetworkManager.*
 
 ## 📂 Tool Categories
 
