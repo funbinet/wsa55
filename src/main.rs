@@ -1,4 +1,4 @@
-//! WSA#55 — Command-line reconnaissance framework.
+//! WSA#55 — Wireless Security Assessment framework.
 //! Main execution loop.
 
 mod config;
