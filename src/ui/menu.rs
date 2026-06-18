@@ -211,7 +211,7 @@ pub fn top_menu() -> Result<TopMenuChoice> {
         " [x] Exit".into(),
     ];
 
-    match run_boxed_menu("  R E C # 2 5   -   M A I N   M E N U  ", &items)? {
+    match run_boxed_menu("  W S A # 5 5   -   M A I N   M E N U  ", &items)? {
         Some(0) => Ok(TopMenuChoice::Category(0)),
         Some(1) => Ok(TopMenuChoice::Category(1)),
         Some(2) => Ok(TopMenuChoice::Category(2)),
@@ -379,18 +379,14 @@ pub fn settings_menu(config: &Config) -> Result<Option<Config>> {
     println!();
     section_header("Settings");
 
-    let api_shodan = if config.api_keys.shodan.is_empty()    { "not set" } else { "set [OK]" };
-    let api_github = if config.api_keys.github.is_empty()    { "not set" } else { "set [OK]" };
-    let api_censys = if config.api_keys.censys_id.is_empty() { "not set" } else { "set [OK]" };
+    let api_wigle = if config.api_keys.wigle.is_empty() { "not set" } else { "set [OK]" };
 
     let current = [
         format!("Output dir    : {}", config.general.output_dir),
         format!("Log dir       : {}", config.general.log_dir),
         format!("Timeout       : {}s",  config.general.timeout_secs),
         format!("Preview lines : {}",   config.general.preview_lines),
-        format!("Shodan API    : {}",   api_shodan),
-        format!("GitHub token  : {}",   api_github),
-        format!("Censys        : {}",   api_censys),
+        format!("Wigle API     : {}",   api_wigle),
     ];
     let refs: Vec<&str> = current.iter().map(String::as_str).collect();
     print_box("Current Settings", &refs);
@@ -404,10 +400,7 @@ pub fn settings_menu(config: &Config) -> Result<Option<Config>> {
     new.general.output_dir    = Input::with_theme(&theme).with_prompt("Output directory").default(config.general.output_dir.clone()).interact_text()?;
 
     if Confirm::with_theme(&theme).with_prompt("Edit API keys?").default(false).interact()? {
-        new.api_keys.shodan        = Input::with_theme(&theme).with_prompt("Shodan API key").default(config.api_keys.shodan.clone()).allow_empty(true).interact_text()?;
-        new.api_keys.github        = Input::with_theme(&theme).with_prompt("GitHub token").default(config.api_keys.github.clone()).allow_empty(true).interact_text()?;
-        new.api_keys.censys_id     = Input::with_theme(&theme).with_prompt("Censys ID").default(config.api_keys.censys_id.clone()).allow_empty(true).interact_text()?;
-        new.api_keys.censys_secret = Input::with_theme(&theme).with_prompt("Censys secret").default(config.api_keys.censys_secret.clone()).allow_empty(true).interact_text()?;
+        new.api_keys.wigle = Input::with_theme(&theme).with_prompt("Wigle API key").default(config.api_keys.wigle.clone()).allow_empty(true).interact_text()?;
     }
 
     if Confirm::with_theme(&theme).with_prompt("Save settings?").default(true).interact()? {

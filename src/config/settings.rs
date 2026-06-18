@@ -31,14 +31,8 @@ pub struct General {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ApiKeys {
-    /// Shodan CLI API key.
-    pub shodan: String,
-    /// GitHub personal access token (for github-subdomains).
-    pub github: String,
-    /// Censys API ID.
-    pub censys_id: String,
-    /// Censys API secret.
-    pub censys_secret: String,
+    /// Wigle.net API key for wardriving and geolocation data.
+    pub wigle: String,
 }
 
 impl Default for Config {
@@ -52,10 +46,7 @@ impl Default for Config {
                 color: true,
             },
             api_keys: ApiKeys {
-                shodan: String::new(),
-                github: String::new(),
-                censys_id: String::new(),
-                censys_secret: String::new(),
+                wigle: String::new(),
             },
         }
     }
